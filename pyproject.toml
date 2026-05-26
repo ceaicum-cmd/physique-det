@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "physique-detector"
+version = "0.2.0"
+description = "Estimate body measurements, proportions, posture and symmetry from MediaPipe Pose world landmarks"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+authors = [
+    {name = "Physique Detector Contributors"}
+]
+keywords = [
+    "mediapipe",
+    "pose",
+    "anthropometry",
+    "body-measurements",
+    "posture",
+    "computer-vision",
+    "character-design",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Image Processing",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+
+dependencies = []  # Pure standard library. MediaPipe is optional.
+
+[project.optional-dependencies]
+mediapipe = ["mediapipe>=0.10.0"]
+dev = [
+    "mediapipe>=0.10.0",
+    "pytest>=7.0",
+    "black",
+    "ruff",
+]
+
+[project.urls]
+Homepage = "https://github.com/physique-det"
+Repository = "https://github.com/physique-det"
+Issues = "https://github.com/physique-det/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["physique_detector"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py38"
